@@ -1,0 +1,11 @@
+import duckdb, time
+con = duckdb.connect(':memory:')
+print('Threads:', con.execute("SELECT current_setting('threads')").fetchone()[0])
+print('Memory:', con.execute("SELECT current_setting('memory_limit')").fetchone()[0])
+con.execute('CREATE TABLE t AS SELECT range AS id, random() AS val, (range % 8)::VARCHAR AS cat FROM range(5000000)')
+t0 = time.perf_counter(); con.execute('SELECT SUM(val) FROM t').fetchone()
+print(f'SUM 5M: {(time.perf_counter()-t0)*1000:.1f} ms')
+t0 = time.perf_counter(); con.execute('SELECT cat, SUM(val) FROM t GROUP BY cat').fetchall()
+print(f'GROUP BY 8 groups: {(time.perf_counter()-t0)*1000:.1f} ms')
+t0 = time.perf_counter(); con.execute('SELECT (id%5)::VARCHAR AS a, cat, SUM(val) FROM t GROUP BY a, cat').fetchall()
+print(f'2D GROUP BY 40 groups: {(time.perf_counter()-t0)*1000:.1f} ms')

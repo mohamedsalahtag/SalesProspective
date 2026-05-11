@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process streamlit *)",
+      "PowerShell(netstat -ano *)",
+      "PowerShell(Get-Content * -ErrorAction *)"
+    ]
+  }
+}

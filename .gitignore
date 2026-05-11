@@ -1,0 +1,22 @@
+# Virtual environment (device-specific, regenerated via requirements.txt)
+.venv/
+
+# Compiled Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime logs
+streamlit.log
+*.log
+
+# Sample / local data files
+data/*.xlsx
+data/*.xls
+data/*.parquet
+
+# SAP credentials (device-specific, entered fresh on each machine)
+data/sap_config.json
+
+# Claude Code local settings (device-specific paths/overrides)
+.claude/settings.local.json
